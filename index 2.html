@@ -1,0 +1,23 @@
+<!DOCTYPE html><html><head><meta charset='utf-8'><meta name=viewport content='width=device-width,initial-scale=1'>
+<title>❤️ Date Invite</title>
+<style>
+body{margin:0;font-family:system-ui;background:linear-gradient(135deg,#ffb6d9,#ffdff0);overflow:hidden}
+.hearts{position:fixed;inset:0;pointer-events:none}
+.heart{position:absolute;animation:f 8s linear infinite;font-size:22px}
+@keyframes f{from{transform:translateY(100vh)}to{transform:translateY(-10vh)}}
+.card{max-width:430px;margin:6vh auto;background:#fff;padding:24px;border-radius:24px;text-align:center;box-shadow:0 10px 30px #0002}
+button,select,input{padding:12px;border-radius:12px;border:1px solid #ddd;margin:8px;font-size:18px}
+#no{position:relative}
+.hide{display:none}
+</style></head><body>
+<div class=hearts id=h></div>
+<div class=card id=a><h1>Hey! I have a question for you ❤️</h1><button onclick="showQ()">Start ✨</button></div>
+<div class="card hide" id=b><h2>Will you go on a date with me? 🥹❤️</h2><button onclick="yes()">Yes 💕</button><button id=no>No 🥺</button></div>
+<div class="card hide" id=c><h2>Plan our date ✨</h2><input id=d type=date><br><input id=t type=time><br><select id=p><option>☕ Coffee</option><option>🎬 Movies</option><option>🍣 Sushi</option><option>🍕 Pizza</option><option>🍦 Ice Cream</option><option>✨ Surprise me</option></select><br><button onclick="done()">Confirm ❤️</button></div>
+<script>
+for(let i=0;i<25;i++){let e=document.createElement('div');e.className='heart';e.innerHTML='💖';e.style.left=Math.random()*100+'vw';e.style.animationDelay=Math.random()*8+'s';h.appendChild(e);}
+showQ=()=>{a.classList.add('hide');b.classList.remove('hide')}
+yes=()=>{b.classList.add('hide');c.classList.remove('hide')}
+no.onmouseover=no.ontouchstart=function(e){if(e.preventDefault)e.preventDefault();this.style.position='absolute';this.style.left=Math.random()*(window.innerWidth-120)+'px';this.style.top=Math.random()*(window.innerHeight-60)+'px';}
+done=()=>{document.body.innerHTML='<div class=card><h1>Yay! 🎉❤️</h1><h2>I can\'t wait to see you!</h2><p>📅 '+d.value+'<br>⏰ '+t.value+'<br>📍 '+p.value+'</p><h3>See you soon! 🥰</h3></div>'}
+</script></body></html>
